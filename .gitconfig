@@ -1,0 +1,5 @@
+[user]
+	name = Orko
+	email = orko@local
+[credential]
+	helper = manager
