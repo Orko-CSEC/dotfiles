@@ -13,3 +13,4 @@ backup-dots() {
     local msg="${1:-Update dotfiles $(date '+%Y-%m-%d %H:%M')}"
     git -C ~ add -f .mydotfiles/ && git -C ~ add -u && git -C ~ commit -m "$msg" && git -C ~ push
 }
+bind "set enable-bracketed-paste on"

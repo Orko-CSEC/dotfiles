@@ -1,0 +1,17 @@
+set editing-mode emacs
+set enable-bracketed-paste on
+
+# Home / End / Delete
+"\e[H": beginning-of-line
+"\e[F": end-of-line
+"\e[1~": beginning-of-line
+"\e[4~": end-of-line
+"\e[3~": delete-char
+
+# Ctrl + Left / Right word jump
+"\e[1;5C": forward-word
+"\e[1;5D": backward-word
+
+# Up / Down arrow prefix history search
+"\e[A": history-search-backward
+"\e[B": history-search-forward
