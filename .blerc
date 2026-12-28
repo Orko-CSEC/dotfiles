@@ -49,11 +49,11 @@ blehook POSTEXEC+=blerc/postexec-status
 function blerc/emacs-load-hook {
   ble-bind -f 'C-a' 'blerc/select-all'
   ble-bind -f 'C-x' 'blerc/cut-selection'
-  ble-bind -f 'C-c' 'SIGINT'
+  ble-bind -f 'C-c' 'discard-line'
   ble-bind -f 'RET' 'accept-line'
   ble-bind -f 'C-m' 'accept-line'
   ble-bind -f 'C-j' 'newline'
-  ble-bind -w 'bracketed-paste' 'blerc/bracketed-paste'
+#  ble-bind -w 'bracketed-paste' 'blerc/bracketed-paste'
 }
 blehook/eval-after-load keymap_emacs blerc/emacs-load-hook
 
