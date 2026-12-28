@@ -1,0 +1,78 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 8,
+  "modules-left": [
+    "custom/menu",
+    "hyprland/workspaces",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "custom/ai"
+  ],
+  "modules-right": [
+    "network",
+    "cpu",
+    "disk",
+    "custom/notif",
+    "clock",
+    "tray",
+    "custom/power"
+  ],
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate"
+  },
+  "hyprland/window": {
+    "max-length": 28
+  },
+  "custom/ai": {
+    "exec": "~/.config/waybar/ai-telemetry.sh",
+    "return-type": "json",
+    "interval": 2,
+    "on-click": "/usr/local/bin/ai panel",
+    "on-click-right": "~/.config/waybar/ai-menu.sh"
+  },
+  "cpu": {
+    "format": "CPU {usage}%",
+    "interval": 2
+  },
+  "disk": {
+    "path": "/",
+    "format": "/ {free}",
+    "interval": 30
+  },
+  "clock": {
+    "format": "{:%a %b %d  %H:%M}"
+  },
+  "network": {
+    "format-wifi": "   {essid} ({signalStrength}%)",
+    "format-ethernet": "   {ifname}",
+    "format-disconnected": "   Offline",
+    "tooltip-format": "{ifname}: {ipaddr}/{cidr}\nGateway: {gwaddr}\nFreq: {frequency} MHz\nLeft-Click: Network GUI (Super+W)\nRight-Click: nmtui",
+    "on-click": "nm-connection-editor",
+    "on-click-right": "kitty --class nm-tui -e nmtui"
+  },
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6
+  },
+  "custom/menu": {
+    "format": "  ",
+    "tooltip-format": "Command Center (Super+X)",
+    "on-click": "~/.config/waybar/ai-menu.sh",
+    "on-click-right": "wofi --show drun"
+  },
+  "custom/notif": {
+    "format": "  ",
+    "tooltip-format": "Notifications (Super+N)",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+  "custom/power": {
+    "format": "\u23fb",
+    "tooltip-format": "Power & Session (Super+BackSpace)",
+    "on-click": "~/.config/waybar/power-menu.sh"
+  }
+}

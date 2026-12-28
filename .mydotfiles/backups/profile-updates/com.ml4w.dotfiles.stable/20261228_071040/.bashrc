@@ -1,0 +1,55 @@
+#    _               _              
+#   | |__   __ _ ___| |__  _ __ ___ 
+#   | '_ \ / _` / __| '_ \| '__/ __|
+#  _| |_) | (_| \__ \ | | | | | (__ 
+# (_)_.__/ \__,_|___/_| |_|_|  \___|
+# 
+# -----------------------------------------------------
+# ML4W bashrc loader
+# -----------------------------------------------------
+
+# DON'T CHANGE THIS FILE
+
+# You can define your custom configuration by adding
+# files in ~/.config/bashrc 
+# or by creating a folder ~/.config/bashrc/custom
+# with copies of files from ~/.config/bashrc 
+# You can also create a .bashrc_custom file in your home directory
+# -----------------------------------------------------
+
+# -----------------------------------------------------
+# Load modular configuration
+# -----------------------------------------------------
+
+for f in ~/.config/bashrc/*; do 
+    if [ ! -d $f ]; then
+        c=`echo $f | sed -e "s=.config/bashrc=.config/bashrc/custom="`
+        [[ -f $c ]] && source $c || source $f
+    fi
+done
+
+# -----------------------------------------------------
+# Load single customization file (if exists)
+# -----------------------------------------------------
+
+if [ -f ~/.bashrc_custom ]; then
+    source ~/.bashrc_custom
+fi
+
+webzfs() {
+    local url="http://127.0.0.1:26619"
+    if ! curl -s --head --request GET "$url" >/dev/null; then
+        if systemctl list-unit-files 2>/dev/null | grep -q "^webzfs.service"; then
+            sudo systemctl start webzfs
+        else
+            nohup command webzfs >/dev/null 2>&1 &
+        fi
+        for i in $(seq 1 20); do
+            curl -s --head "$url" >/dev/null && break
+            sleep 0.25
+        done
+    fi
+    xdg-open "$url" >/dev/null 2>&1 &
+}
+l() { setsid -f "$@" >/dev/null 2>&1 && exit; }
+export PATH="$HOME/.local/bin:$PATH"

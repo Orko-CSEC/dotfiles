@@ -1,0 +1,29 @@
+[Desktop Entry]
+DefaultProfile=Clean.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+RemoveWindowTitleBarAndFrame=true
+ShowMenuBarByDefault=false
+ShowWindowTitleOnTitleBar=false
+
+[MainWindow]
+MenuBar=Disabled
+
+[Notification Messages]
+CloseAllTabs=true
+
+[TabBar]
+NewTabButton=false
+TabBarVisibility=ShowTabBarWhenNeeded
+
+[Toolbar mainToolBar]
+Hidden=true
+
+[Toolbar sessionToolbar]
+Hidden=true
+
+[UiSettings]
+ColorScheme=
