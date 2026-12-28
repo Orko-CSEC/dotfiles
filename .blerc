@@ -1,0 +1,72 @@
+bleopt prompt_eol_mark=""
+bleopt exec_errexit_mark=""
+bleopt exec_exit_mark=""
+bleopt keymap_vi_mode_show=""
+bleopt term_bracketed_paste_mode=on
+bleopt decode_error_char_vbell=""
+
+function ble/widget/blerc/select-all {
+  ble/widget/beginning-of-line
+  ble/widget/set-mark
+  ble/widget/end-of-line
+}
+
+function ble/widget/blerc/cut-selection {
+  if [[ $_ble_edit_mark_active ]]; then
+    ble/widget/kill-region
+  fi
+}
+
+function ble/widget/blerc/bracketed-paste {
+  local before=${#_ble_edit_str}
+  ble/widget/bracketed-paste
+  local pasted=${_ble_edit_str:before}
+  local chars=${#pasted}
+  if (( chars >= 40 )); then
+    local lines=1
+    local tmp=$pasted
+    while [[ $tmp == *$'\n'* ]]; do
+      ((lines++))
+      tmp=${tmp#*$'\n'}
+    done
+    ble/util/print $'\e[1;36m📋 PASTED INTACT: '"$chars"$' chars, '"$lines"$' lines\e[0m'
+  fi
+}
+
+function blerc/postexec-status {
+  local ret=$?
+  local cmd=$_ble_exec_command
+  if [[ $cmd == *$'\n'* || ${#cmd} -ge 80 ]]; then
+    if (( ret == 0 )); then
+      printf '\e[1;32m✔ SUCCESS (exit 0)\e[0m\n'
+    else
+      printf '\e[1;31m✘ FAILED (exit %d)\e[0m\n' "$ret"
+    fi
+  fi
+}
+blehook POSTEXEC+=blerc/postexec-status
+
+function blerc/emacs-load-hook {
+  ble-bind -f 'C-a' 'blerc/select-all'
+  ble-bind -f 'C-x' 'blerc/cut-selection'
+  ble-bind -f 'C-c' 'SIGINT'
+  ble-bind -f 'RET' 'accept-line'
+  ble-bind -f 'C-m' 'accept-line'
+  ble-bind -f 'C-j' 'newline'
+  ble-bind -w 'bracketed-paste' 'blerc/bracketed-paste'
+}
+blehook/eval-after-load keymap_emacs blerc/emacs-load-hook
+
+# Prevent ble.sh from lagging or dropping characters on multi-line pastes
+bleopt highlight_syntax=
+bleopt complete_auto_complete=
+
+# Prevent ble.sh from lagging or dropping characters on multi-line pastes
+bleopt term_bracketed_paste_mode=1
+bleopt highlight_syntax=
+bleopt complete_auto_complete=
+
+# --- BLE PASTE FIX ---
+bleopt term_bracketed_paste_mode=1
+bleopt highlight_syntax=
+bleopt complete_auto_complete=
